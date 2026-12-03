@@ -27,4 +27,6 @@ const schemaOptions = {
 // Create the schema
 const projectSchema = new mongoose.Schema(projectFields, schemaOptions);
 
+const Project = mongoose.model('Project', projectSchema);
+
 export default Project;

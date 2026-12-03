@@ -2,10 +2,10 @@ import express from 'express';
 import dotenv from 'dotenv';
 import connectDB from './config/connection.js';
 import userRoutes from './routes/api/userRoutes.js';
+import projectRoutes from './routes/api/projectRoutes.js';
 
 // Load environment variables
 dotenv.config();
-
 
 // Initialize Express
 const app = express();
@@ -20,9 +20,12 @@ app.use(express.json());
 // Mount the user router at the /api/users path
 app.use('/api/users', userRoutes);
 
-//connect to MongoDB
-// we use top-level await here to tell MongoDB to wait
-// until the server starts
+// Mount the project router at the /api/projects path
+app.use('/api/projects', projectRoutes);
+
+// Connect to MongoDB
+// We use top-level await here to wait for MongoDB
+// to connect before the server starts
 await connectDB();
 
 // Basic test route to confirm API is working

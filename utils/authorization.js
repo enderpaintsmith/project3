@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import project from '../models/Project.js';
+import Project from '../models/Project.js';
 
 // Verify that the athenticated user owns the project
 export async function requireProjectOwner(req, res, next) {
@@ -22,7 +22,7 @@ export async function requireProjectOwner(req, res, next) {
         const project = await Project.findById(projectId);
 
         if (!project) {
-            return res.status(404).json ({
+            return res.status(404).json({
                 error: 'Project not found'
             });
         }
@@ -32,6 +32,8 @@ export async function requireProjectOwner(req, res, next) {
 
         // req.user.id comes from our verified JWT
         const authenticatedUserId = req.user.id;
+        // Compare the project owner with the authenticated user
+        const isOwner = ownerId === authenticatedUserId;
 
         // 403 means authenticatd but not authorized
         if (!isOwner) {
@@ -47,6 +49,9 @@ export async function requireProjectOwner(req, res, next) {
         next();
 
     } catch (error) {
+
+        //Log error for debugging
+        console.error(error);
 
         return res.status(500).json({
             error: 'Project authorization failed'
