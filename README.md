@@ -75,3 +75,10 @@ Per Scholas — Software Engineering
 
 Cohort 2026-RTT-44
 # project3
+
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/includes
+- https://expressjs.com/en/guide/routing.html
+- https://expressjs.com/en/guide/using-middleware.html
+- https://mongoosejs.com/docs/api/model.html
+- https://mongoosejs.com/docs/api/document.html
+- https://mongoosejs.com/docs/populate.html
