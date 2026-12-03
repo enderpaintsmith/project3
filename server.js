@@ -21,6 +21,8 @@ app.use(express.json());
 app.use('/api/users', userRoutes);
 
 //connect to MongoDB
+// we use top-level await here to tell MongoDB to wait
+// until the server starts
 await connectDB();
 
 // Basic test route to confirm API is working
