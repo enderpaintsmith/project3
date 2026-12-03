@@ -8,7 +8,7 @@ const taskFields = {
     title: {
         type: String,
         required: true,
-        trime: true
+        trim: true
     },
     description: {
         type: String,
